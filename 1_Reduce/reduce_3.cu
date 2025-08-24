@@ -30,8 +30,8 @@ __global__ void reduce3(float *d_in, float *d_out) {
     }
     __syncthreads();
 
+    sum = (warpIdx == 0) ? sdata[laneIdx] : 0;
     if (warpIdx == 0) {
-        sum = sdata[laneIdx];
         sum += __shfl_down_sync(0xffffffff, sum, 16);
         sum += __shfl_down_sync(0xffffffff, sum, 8);
         sum += __shfl_down_sync(0xffffffff, sum, 4);
